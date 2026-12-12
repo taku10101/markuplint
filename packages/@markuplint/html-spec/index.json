@@ -2217,7 +2217,7 @@
 					},
 					{
 						"name": "banner",
-						"description": "A landmark that contains mostly site-oriented content, rather than page-specific content.\n\nSite-oriented content typically includes things such as the logo or identity of the site sponsor, and a site-specific search tool. A banner usually appears at the top of the page and typically spans the full width.\n\nAssistive technologies SHOULD enable users to quickly navigate to elements with role banner. user agents SHOULD treat elements with role banner as navigational landmarks. user agents MAY enable users to quickly navigate to elements with role banner.\n\nThe author SHOULD mark no more than one element on a page with the banner role.\n\nBecause document and application elements can be nested in the DOM, they can have multiple banner elements as DOM descendants, assuming each of those is associated with different document nodes, either by a DOM nesting (e.g., document within document) or by use of the aria-owns attribute.",
+						"description": "A landmark that contains mostly site-oriented content, rather than page-specific content.\n\nSite-oriented content typically includes things such as the logo or identity of the site sponsor, and a site-specific search tool. A banner usually appears at the top of the page and typically spans the full width.\n\nAssistive technologies SHOULD enable users to quickly navigate to elements with role banner. user agents SHOULD treat elements with role banner as navigational landmarks. user agents MAY enable users to quickly navigate to elements with role banner.\n\nThe author SHOULD mark no more than one element on a page with the banner role.\n\nBecause document and application elements can be nested in the DOM, a single page can have multiple banner elements as DOM descendants, assuming each instance of the banner role is associated with a different nested document node. The association can be made either by a DOM nesting (e.g., banner within document) or by use of the aria-owns attribute.",
 						"generalization": ["landmark"],
 						"requiredContextRole": [],
 						"requiredOwnedElements": [],
@@ -3174,7 +3174,7 @@
 					},
 					{
 						"name": "combobox",
-						"description": "An input that controls another element, such as a listbox or grid, that can dynamically pop up to help the user set the value of the input.\n\nThe Guidance for combobox has changed significantly in ARIA 1.2 due to problems with implementation of the previous patterns. Authors and developers of User Agents, Assistive Technologies, and Conformance Checkers are advised to review this section carefully to understand the changes. Explanation of the changes is available in the ARIA repository wiki.\n\nA combobox functionally combines a named input field with the ability to assist value selection via a supplementary popup element. A combobox input MAY be either a single-line text field that supports editing and typing or an element that only displays the current value of the combobox. If the combobox supports text input and provides autocompletion behavior as described in aria-autocomplete, authors MUST set aria-autocomplete on the combobox element to the value that corresponds to the provided behavior.\n\nTypically, the initial state of a combobox is collapsed. In the collapsed state, only the combobox element and a separate, optional popup control button are visible. A combobox is said to be expanded when both the combobox element showing its current value and its associated popup element are visible. Authors MUST set aria-expanded to true on an element with role combobox when it is expanded and false when it is collapsed.\n\nElements with the role combobox have an implicit aria-haspopup value of listbox. If the combobox popup element has a role other than listbox, authors MUST specify an aria-haspopup value of tree, grid, menu, or dialog that corresponds to the role of its popup.\n\nIf the user interface includes an additional icon that allows the visibility of the popup to be controlled via pointer and touch events, authors SHOULD ensure that element has role button, that it is focusable but not included in the page Tab sequence, and that it is not a descendant of the element with role combobox. In addition, to be keyboard accessible, authors SHOULD provide keyboard mechanisms for moving focus between the combobox element and elements contained in the popup. For example, one common convention is that Down Arrow moves focus from the input to the first focusable descendant of the popup element. If the popup element supports aria-activedescendant, in lieu of moving focus, such keyboard mechanisms can control the value of aria-activedescendant on the combobox element. When a descendant of the popup element is active, authors MAY set aria-activedescendant on the combobox to a value that refers to the active element within the popup while focus remains on the combobox element.\n\nUser agents MUST expose the value of elements with role combobox to assistive technologies. The value of a combobox is represented by one of the following:\n\nPlease review the following carefully. As a result of these changes a combobox following the ARIA 1.1 combobox specification will no longer conform with the ARIA specification.\n\nThe structural requirements for combobox defined by this version of the specification are different from the requirements defined by ARIA 1.0 and ARIA 1.1:\n\nThe features and behaviors of combobox implementations vary widely. Consequently, there are many important authoring considerations. See the ARIA Authoring Practices Guide for additional details on implementing combobox design patterns.",
+						"description": "An input that controls another element, such as a listbox or grid, that can dynamically pop up to help the user set the value of the input.\n\nA combobox functionally combines a named input field with the ability to assist value selection via a supplementary popup element. A combobox input MAY be either a single-line text field that supports editing and typing or an element that only displays the current value of the combobox. If the combobox supports text input and provides autocompletion behavior as described in aria-autocomplete, authors MUST set aria-autocomplete on the combobox element to the value that corresponds to the provided behavior.\n\nTypically, the initial state of a combobox is collapsed. In the collapsed state, only the combobox element and a separate, optional popup control button are visible. A combobox is said to be expanded when both the combobox element showing its current value and its associated popup element are visible. Authors MUST set aria-expanded to true on an element with role combobox when it is expanded and false when it is collapsed.\n\nElements with the role combobox have an implicit aria-haspopup value of listbox. If the combobox popup element has a role other than listbox, authors MUST specify an aria-haspopup value of tree, grid, menu, or dialog that corresponds to the role of its popup.\n\nIf the user interface includes an additional icon that allows the visibility of the popup to be controlled via pointer and touch events, authors SHOULD ensure that element has role button, that it is focusable but not included in the page Tab sequence, and that it is not a descendant of the element with role combobox. In addition, to be keyboard accessible, authors SHOULD provide keyboard mechanisms for moving focus between the combobox element and elements contained in the popup. For example, one common convention is that Down Arrow moves focus from the input to the first focusable descendant of the popup element. If the popup element supports aria-activedescendant, in lieu of moving focus, such keyboard mechanisms can control the value of aria-activedescendant on the combobox element. When a descendant of the popup element is active, authors MAY set aria-activedescendant on the combobox to a value that refers to the active element within the popup while focus remains on the combobox element.\n\nUser agents MUST expose the value of elements with role combobox to assistive technologies. The value of a combobox is represented by one of the following:\n\nThe features and behaviors of combobox implementations vary widely. Consequently, there are many important authoring considerations. See the ARIA Authoring Practices Guide for additional details on implementing combobox design patterns.",
 						"generalization": ["input"],
 						"requiredContextRole": [],
 						"requiredOwnedElements": [],
@@ -3764,7 +3764,7 @@
 					},
 					{
 						"name": "contentinfo",
-						"description": "A landmark that contains information about the parent document.\n\nExamples of information included in this region of the page are copyrights and links to privacy statements.\n\nAssistive technologies SHOULD enable users to quickly navigate to elements with role contentinfo. user agents SHOULD treat elements with role contentinfo as navigational landmarks. user agents MAY enable users to quickly navigate to elements with role contentinfo.\n\nThe author SHOULD mark no more than one element on a page with the contentinfo role.\n\nBecause document and application elements can be nested in the DOM, they can have multiple contentinfo elements as DOM descendants, assuming each of those is associated with different document nodes, either by a DOM nesting (e.g., document within document) or by use of the aria-owns attribute.",
+						"description": "A landmark that contains information about the parent document.\n\nExamples of information included in this region of the page are copyrights and links to privacy statements.\n\nAssistive technologies SHOULD enable users to quickly navigate to elements with role contentinfo. user agents SHOULD treat elements with role contentinfo as navigational landmarks. user agents MAY enable users to quickly navigate to elements with role contentinfo.\n\nThe author SHOULD mark no more than one element on a page with the contentinfo role.\n\nBecause document and application elements can be nested in the DOM, a single page can have multiple contentinfo elements as DOM descendants, assuming each instance of the contentinfo role is associated with a different nested document node. The association can be made either by a DOM nesting (e.g., contentinfo within document) or by use of the aria-owns attribute.",
 						"generalization": ["landmark"],
 						"requiredContextRole": [],
 						"requiredOwnedElements": [],
@@ -4200,8 +4200,7 @@
 					},
 					{
 						"name": "directory",
-						"description": "[Deprecated in ARIA 1.2] A list of references to members of a group, such as a static table of contents.\n\nAs exposed by accessibility APIs, the directory role is essentially equivalent to the list role. So, using directory does not provide any additional benefits to assistive technology users. Authors are advised to treat directory as deprecated and to use list, or a host language's equivalent semantics instead.\n\nA directory is a static table of contents, whether linked or unlinked. This includes tables of contents built with lists, including nested lists. Dynamic tables of contents, however, might use a tree role instead.",
-						"deprecated": true,
+						"description": "[Deprecated since ARIA 1.2] A list of references to members of a group, such as a static table of contents.\n\nAs exposed by accessibility APIs, the directory role is essentially equivalent to the list role. So, using directory does not provide any additional benefits to assistive technology users. Authors are advised to treat directory as deprecated and to use list, or a host language's equivalent semantics instead.\n\nA directory is a static table of contents, whether linked or unlinked. This includes tables of contents built with lists, including nested lists. Dynamic tables of contents, however, might use a tree role instead.",
 						"generalization": ["list"],
 						"requiredContextRole": [],
 						"requiredOwnedElements": [],
@@ -5479,7 +5478,7 @@
 					},
 					{
 						"name": "image",
-						"description": "A container for a collection of elements that form an image. See synonym img.\n\nAn img can contain captions and descriptive text, as well as multiple image files that when viewed together give the impression of a single image. An img represents a single graphic within a document, whether or not it is formed by a collection of drawing objects. In order for an element with a role of img to be perceivable, authors MUST provide the element with an accessible name. This can be done using the aria-label or aria-labelledby attribute.\n\nThe image role was added to ARIA in version 1.3 as a synonym of the ARIA 1.0 img role. The image role improves syntactic consistency with the names of other roles, which are complete words or concatenations of complete words.",
+						"description": "A container for a collection of elements that form an image. See synonym img.\n\nAn element with role image can contain captions and descriptive text, as well as multiple image files that when viewed together give the impression of a single image. An element with role image represents a single graphic within a document, whether or not it is formed by a collection of drawing objects. The image role is used for perceivable content. Authors MUST provide the element with an accessible name. This can be done using the aria-label or aria-labelledby attribute.\n\nThe image role was added to ARIA in version 1.3 as a synonym of the ARIA 1.0 img role. The image role improves syntactic consistency with the names of other roles, which are complete words or concatenations of complete words.",
 						"generalization": ["section"],
 						"requiredContextRole": [],
 						"requiredOwnedElements": [],
@@ -6626,7 +6625,7 @@
 					},
 					{
 						"name": "main",
-						"description": "A landmark containing the main content of a document.\n\nThis marks the content that is directly related to or expands upon the central topic of the document. The main role is a non-obtrusive alternative for \"skip to main content\" links, where the navigation option to go to the main content (or other landmarks) is provided by assistive technologies, or by a user agent or browser extension, through a keyboard shortcut or UI feature such as a side panel or dialog.\n\nAssistive technologies SHOULD enable users to quickly navigate to elements with role main. user agents SHOULD treat elements with role main as navigational landmarks. user agents MAY enable users to quickly navigate to elements with role main.\n\nThe author SHOULD mark no more than one element on a page with the main role.\n\nBecause document and application elements can be nested in the DOM, they can have multiple main elements as DOM descendants, assuming each of those is associated with different document nodes, either by a DOM nesting (e.g., document within document) or by use of the aria-owns attribute.",
+						"description": "A landmark containing the main content of a document.\n\nThis marks the content that is directly related to or expands upon the central topic of the document. The main role is a non-obtrusive alternative for \"skip to main content\" links, where the navigation option to go to the main content (or other landmarks) is provided by assistive technologies, or by a user agent or browser extension, through a keyboard shortcut or UI feature such as a side panel or dialog.\n\nAssistive technologies SHOULD enable users to quickly navigate to elements with role main. user agents SHOULD treat elements with role main as navigational landmarks. user agents MAY enable users to quickly navigate to elements with role main.\n\nThe author SHOULD mark no more than one element on a page with the main role.\n\nBecause document and application elements can be nested in the DOM, a single page can have multiple main elements as DOM descendants, assuming each instance of the main role is associated with a different nested document node. The association can be made either by a DOM nesting (e.g., main within document) or by use of the aria-owns attribute.",
 						"generalization": ["landmark"],
 						"requiredContextRole": [],
 						"requiredOwnedElements": [],
@@ -7950,7 +7949,7 @@
 					},
 					{
 						"name": "none",
-						"description": "An element whose implicit native role semantics will not be mapped to the accessibility API. See synonym presentation.\n\nIn ARIA 1.1, the working group introduced none as a synonym to the presentation role, due to author confusion surrounding the intended meaning of the word \"presentation\" or \"presentational.\" Many individuals erroneously consider role=\"presentation\" to be synonymous with aria-hidden=\"true\", and we believe role=\"none\" conveys the actual meaning more unambiguously.\n\nThe intended use is when an element is used to change the look of the page but does not have all the functional, interactive, or structural relevance implied by the element type, or can be used to provide for an accessible fallback in older browsers that do not support WAI-ARIA.\n\nExample use cases:\n\nFor any element with a role of none/presentation and which is not focusable, the user agent MUST NOT expose the implicit native semantics of the element (the role and its states and properties) to accessibility APIs. However, the user agent MUST expose content and descendant elements that do not have an explicit or inherited role of none/presentation. Thus, the none/presentation role causes a given element to be treated as having no role or to be removed from the accessibility tree, but does not cause the content contained within the element to be removed from the accessibility tree.\n\nFor example, the following two markup snippets will be exposed similarly to an accessibility API.\n\nIn HTML, the <img> element is treated as a single entity regardless of the type of image file. Consequently, using role=\"none\" or role=\"presentation\" on an HTML img is equivalent to using aria-hidden=\"true\". In order to make the image contents accessible, authors can embed the object using an <object> or <iframe> element, or use inline SVG code, and follow the accessibility guidelines for the image content.\n\nAuthors SHOULD NOT provide a non-empty text alternative when the none/presentation role is applied to an image.\n\nIn the following code sample, the containing img and is appropriately labeled by the caption paragraph. In this example the img element can be marked as none/presentation because the role and the text alternatives are provided by the containing element.\n\nIn the following code sample, because the anchor (HTML a element) is acting as the treeitem, the list item (HTML li element) is assigned an explicit WAI-ARIA role of none/presentation to override the user agent's implicit native semantics for list items.\n\nThe none/presentation role is used on an element that has implicit native semantics, meaning that there is a default accessibility API role for the element. Some elements are only complete when additional descendant elements are provided. For example, in HTML, table elements (matching the table role) require tr descendants (which have an implicit row role), which in turn require th or td children (the columnheader or rowheader and cell roles, respectively). Similarly, lists require list item children. The descendant elements that complete the semantics of an element are described in WAI-ARIA as Allowed Accessibility Child Roles.\n\nWhen an explicit or inherited role of none/presentation is applied to an element with the implicit semantic of a WAI-ARIA role that has Allowed Accessibility Child Roles, in addition to the element with the explicit role of none/presentation, the user agent MUST apply an inherited role of none to any accessibility descendants that do not have an explicit role defined. Also, when an explicit or inherited role of none/presentation is applied to a host language element which has specifically allowed children as defined by the host language specification, in addition to the element with the explicit role of none/presentation, the user agent MUST apply an inherited role of none to any specifically allowed children that do not have an explicit role defined.\n\nFor any element with an explicit or inherited role of none/presentation and which is not focusable, user agents MUST ignore role-specific WAI-ARIA states and properties for that element. For example, in HTML, a ul or ol element with a role of none/presentation will have the implicit native semantics of its li elements removed because the list role to which the ul or ol corresponds has an Allowed Accessibility Child Role of listitem. Likewise, the implicit native semantics of an HTML table element's thead/tbody/tfoot/tr/th/td descendants will also be removed, because the HTML specification indicates that these are required structural descendants of the table element.\n\nOnly the implicit native semantics of elements that correspond to WAI-ARIA Allowed Accessibility Child Roles are removed. All other content remains intact, including nested tables or lists, unless those elements also have an explicit role of none/presentation specified.\n\nFor example, according to an accessibility API, the following markup elements might have identical or very similar role semantics (generic or none role) and identical content.\n\nThere are other WAI-ARIA roles with specific allowed accessibility children for which this situation is applicable (e.g., feeds and listboxes), but tables and lists are the most common real-world cases in which the none/presentation inheritance is likely to apply.\n\nFor any element with an explicit or inherited role of none/presentation, user agents MUST apply an inherited role of none to all host-language-specific labeling elements for the presentational element. For example, a table element with a role of none/presentation will have the implicit native semantics of its caption element removed, because the caption is merely a label for the presentational table.\n\nInformation about resolving conflicts in the none/presentation role has been moved to Handling Author Errors",
+						"description": "An element whose implicit native role semantics will not be mapped to the accessibility API. See synonym presentation.\n\nIn ARIA 1.1, the working group introduced none as a synonym to the presentation role, due to author confusion surrounding the intended meaning of the word \"presentation\" or \"presentational.\" Many individuals erroneously consider role=\"presentation\" to be synonymous with aria-hidden=\"true\", and we believe role=\"none\" conveys the actual meaning more unambiguously.\n\nThe intended use is when an element is used to change the look of the page but does not have all the functional, interactive, or structural relevance implied by the element type, or can be used to provide for an accessible fallback in older browsers that do not support WAI-ARIA.\n\nExample use cases:\n\nFor any element with a role of none/presentation and which is not focusable, the user agent MUST NOT expose the implicit native semantics of the element (the role and its states and properties) to accessibility APIs. However, the user agent MUST expose content and descendant elements that do not have an explicit or inherited role of none/presentation. Thus, the none/presentation role causes a given element to be treated as having no role or to be removed from the accessibility tree, but does not cause the content contained within the element to be removed from the accessibility tree.\n\nFor example, the following two markup snippets will be exposed similarly to an accessibility API.\n\nIn the following code sample, because the anchor (HTML a element) is acting as the treeitem, the list item (HTML li element) is assigned an explicit WAI-ARIA role of none/presentation to override the user agent's implicit native semantics for list items.\n\nThe none/presentation role is used on an element that has implicit native semantics, meaning that there is a default accessibility API role for the element. Some elements are only complete when additional descendant elements are provided. For example, in HTML, table elements (matching the table role) require tr descendants (which have an implicit row role), which in turn require th or td children (the columnheader or rowheader and cell roles, respectively). Similarly, lists require list item children. The descendant elements that complete the semantics of an element are described in WAI-ARIA as Allowed Accessibility Child Roles.\n\nWhen an explicit or inherited role of none/presentation is applied to an element with the implicit semantic of a WAI-ARIA role that has Allowed Accessibility Child Roles, in addition to the element with the explicit role of none/presentation, the user agent MUST apply an inherited role of none to any accessibility descendants that do not have an explicit role defined. Also, when an explicit or inherited role of none/presentation is applied to a host language element which has specifically allowed children as defined by the host language specification, in addition to the element with the explicit role of none/presentation, the user agent MUST apply an inherited role of none to any specifically allowed children that do not have an explicit role defined.\n\nFor any element with an explicit or inherited role of none/presentation and which is not focusable, user agents MUST ignore role-specific WAI-ARIA states and properties for that element. For example, in HTML, a ul or ol element with a role of none/presentation will have the implicit native semantics of its li elements removed because the list role to which the ul or ol corresponds has an Allowed Accessibility Child Role of listitem. Likewise, the implicit native semantics of an HTML table element's thead/tbody/tfoot/tr/th/td descendants will also be removed, because the HTML specification indicates that these are required structural descendants of the table element.\n\nOnly the implicit native semantics of elements that correspond to WAI-ARIA Allowed Accessibility Child Roles are removed. All other content remains intact, including nested tables or lists, unless those elements also have an explicit role of none/presentation specified.\n\nFor example, according to an accessibility API, the following markup elements might have identical or very similar role semantics (generic or none role) and identical content.\n\nThere are other WAI-ARIA roles with specific allowed accessibility children for which this situation is applicable (e.g., feeds and listboxes), but tables and lists are the most common real-world cases in which the none/presentation inheritance is likely to apply.\n\nFor any element with an explicit or inherited role of none/presentation, user agents MUST apply an inherited role of none to all host-language-specific labeling elements for the presentational element. For example, a table element with a role of none/presentation will have the implicit native semantics of its caption element removed, because the caption is merely a label for the presentational table.\n\nInformation about resolving conflicts in the none/presentation role has been moved to Handling Author Errors",
 						"generalization": ["structure"],
 						"requiredContextRole": [],
 						"requiredOwnedElements": [],
@@ -48871,7 +48870,7 @@
 					"deprecated": true
 				},
 				"download": {
-					"description": "Causes the browser to treat the linked URL as a download. Can be used with or without a filename value: Without a value, the browser will suggest a filename/extension, generated from various sources: The Content-Disposition HTTP header The final segment in the URL path The media type (from the Content-Type header, the start of a data: URL, or Blob.type for a blob: URL) filename: defining a value suggests it as the filename. / and \\ characters are converted to underscores (_). Filesystems may forbid other characters in filenames, so browsers will adjust the suggested name if necessary. Note: download only works for same-origin URLs, or the blob: and data: schemes. How browsers treat downloads varies by browser, user settings, and other factors. The user may be prompted before a download starts, or the file may be saved automatically, or it may open automatically, either in an external application or in the browser itself. If the Content-Disposition header has different information from the download attribute, resulting behavior may differ: If the header specifies a filename, it takes priority over a filename specified in the download attribute. If the header specifies a disposition of inline, Chrome and Firefox prioritize the attribute and treat it as a download. Old Firefox versions (before 82) prioritize the header and will display the content inline."
+					"description": "Causes the browser to treat the linked URL as a download. Can be used with or without a filename value: Without a value, the browser will suggest a filename/extension, generated from various sources: The Content-Disposition HTTP header The final segment in the URL path The media type (from the Content-Type header, the start of a data: URL, or Blob.type for a blob: URL) filename: defining a value suggests it as the filename. / and \\ characters are converted to underscores (_). Filesystems may forbid other characters in filenames, so browsers will adjust the suggested name if necessary. This adjustment happens when the download is triggered and is not observable via the HTMLAnchorElement.download property. Note: download only works for same-origin URLs, same-origin blob:, and data: schemes. For other URLs, the download attribute is ignored and a normal navigation happens, although the target page may still use Content-Disposition to instruct a download. How browsers treat downloads varies by browser, user settings, and other factors. The user may be prompted before a download starts, or the file may be saved automatically, or it may open automatically, either in an external application or in the browser itself. The download attribute, when honored, overrides the Content-Disposition: inline behavior, but the filename parameter of Content-Disposition overrides the name in the download attribute."
 				},
 				"href": {
 					"description": "The URL that the hyperlink points to. Links are not restricted to HTTP-based URLs — they can use any URL scheme supported by browsers: Telephone numbers with tel: URLs Email addresses with mailto: URLs SMS text messages with sms: URLs Executable code with javascript: URLs While web browsers may not support other URL schemes, websites can with registerProtocolHandler() Moreover other URL features can locate specific parts of the resource, including: Sections of a page with document fragments Specific text portions with text fragments Pieces of media files with media fragments"
@@ -48893,7 +48892,7 @@
 					"description": "A space-separated list of URLs. When the link is followed, the browser will send POST requests with the body PING to the URLs. Typically for tracking."
 				},
 				"referrerpolicy": {
-					"description": "How much of the referrer to send when following the link. no-referrer: The Referer header will not be sent. no-referrer-when-downgrade: The Referer header will not be sent to origins without TLS (HTTPS). origin: The sent referrer will be limited to the origin of the referring page: its scheme, host, and port. origin-when-cross-origin: The referrer sent to other origins will be limited to the scheme, the host, and the port. Navigations on the same origin will still include the path. same-origin: A referrer will be sent for same origin, but cross-origin requests will contain no referrer information. strict-origin: Only send the origin of the document as the referrer when the protocol security level stays the same (HTTPS→HTTPS), but don't send it to a less secure destination (HTTPS→HTTP). strict-origin-when-cross-origin (default): Send a full URL when performing a same-origin request, only send the origin when the protocol security level stays the same (HTTPS→HTTPS), and send no header to a less secure destination (HTTPS→HTTP). unsafe-url: The referrer will include the origin and the path (but not the fragment, password, or username). This value is unsafe, because it leaks origins and paths from TLS-protected resources to insecure origins."
+					"description": "How much of the referrer to send when fetching the linked resource. no-referrer: The Referer header will not be sent. no-referrer-when-downgrade: The Referer header will not be sent to origins without TLS (HTTPS). origin: The sent referrer will be limited to the origin of the referring page: its scheme, host, and port. origin-when-cross-origin: The referrer sent to other origins will be limited to the scheme, the host, and the port. Navigations on the same origin will still include the path. same-origin: A referrer will be sent for same origin, but cross-origin requests will contain no referrer information. strict-origin: Only send the origin of the document as the referrer when the protocol security level stays the same (HTTPS→HTTPS), but don't send it to a less secure destination (HTTPS→HTTP). strict-origin-when-cross-origin (default): Send a full URL when performing a same-origin request, only send the origin when the protocol security level stays the same (HTTPS→HTTPS), and send no header to a less secure destination (HTTPS→HTTP). unsafe-url: The referrer will include the origin and the path (but not the fragment, password, or username). This value is unsafe, because it leaks origins and paths from TLS-protected resources to insecure origins."
 				},
 				"rel": {
 					"description": "The relationship of the linked URL as space-separated link types."
@@ -50527,7 +50526,7 @@
 		{
 			"name": "embed",
 			"cite": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/embed",
-			"description": "The <embed> HTML element embeds external content at the specified point in the document. This content is provided by an external application or other source of interactive content such as a browser plug-in.",
+			"description": "The <embed> HTML element embeds external content at the specified point in the document. This content is handled by the browser or an external application.",
 			"categories": ["#flow", "#phrasing", "#embedded", "#interactive", "#palpable"],
 			"contentModel": {
 				"contents": false
@@ -50553,7 +50552,7 @@
 					"required": "[itemprop]"
 				},
 				"type": {
-					"description": "The MIME type to use to select the plug-in to instantiate.",
+					"description": "The MIME type of the embedded resource.",
 					"type": "MIMEType"
 				},
 				"width": {
@@ -51321,7 +51320,7 @@
 		{
 			"name": "iframe",
 			"cite": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/iframe",
-			"description": "The <iframe> HTML element represents a nested browsing context, embedding another HTML page into the current one.",
+			"description": "The <iframe> HTML element represents a nested browsing context, embedding another document into the current one.",
 			"categories": ["#flow", "#phrasing", "#embedded", "#interactive", "#palpable"],
 			"contentModel": {
 				"contents": false
@@ -51404,7 +51403,7 @@
 					"description": "Indicates which referrer to send when fetching the frame's resource: no-referrer The Referer header will not be sent. no-referrer-when-downgrade The Referer header will not be sent to origins without TLS (HTTPS). origin The sent referrer will be limited to the origin of the referring page: its scheme, host, and port. origin-when-cross-origin The referrer sent to other origins will be limited to the scheme, the host, and the port. Navigations on the same origin will still include the path. same-origin A referrer will be sent for same origin, but cross-origin requests will contain no referrer information. strict-origin Only send the origin of the document as the referrer when the protocol security level stays the same (HTTPS→HTTPS), but don't send it to a less secure destination (HTTPS→HTTP). strict-origin-when-cross-origin (default) Send a full URL when performing a same-origin request, only send the origin when the protocol security level stays the same (HTTPS→HTTPS), and send no header to a less secure destination (HTTPS→HTTP). unsafe-url The referrer will include the origin and the path (but not the fragment, password, or username). This value is unsafe, because it leaks origins and paths from TLS-protected resources to insecure origins."
 				},
 				"sandbox": {
-					"description": "Controls the restrictions applied to the content embedded in the <iframe>. The value of the attribute can either be empty to apply all restrictions, or space-separated tokens to lift particular restrictions: allow-downloads Allows downloading files through an <a> or <area> element with the download attribute, as well as through the navigation that leads to a download of a file. This works regardless of whether the user clicked on the link, or JS code initiated it without user interaction. allow-forms Allows the page to submit forms. If this keyword is not used, a form will be displayed as normal, but submitting it will not trigger input validation, send data to a web server, or close a dialog. allow-modals Allows the page to open modal windows by Window.alert(), Window.confirm(), Window.print() and Window.prompt(), while opening a <dialog> is allowed regardless of this keyword. It also allows the page to receive BeforeUnloadEvent event. allow-orientation-lock Lets the resource lock the screen orientation. allow-pointer-lock Allows the page to use the Pointer Lock API. allow-popups Allows popups (created, for example, by Window.open() or target=\"_blank\"). If this keyword is not used, such functionality will silently fail. allow-popups-to-escape-sandbox Allows a sandboxed document to open a new browsing context without forcing the sandboxing flags upon it. This will allow, for example, a third-party advertisement to be safely sandboxed without forcing the same restrictions upon the page the ad links to. If this flag is not included, a redirected page, popup window, or new tab will be subject to the same sandbox restrictions as the originating <iframe>. allow-presentation Allows embedders to have control over whether an iframe can start a presentation session. allow-same-origin If this token is not used, the resource is treated as being from a special origin that always fails the same-origin policy (potentially preventing access to data storage/cookies and some JavaScript APIs). Note: When allow-same-origin is present, a same-origin parent document can still access and interact with the iframe's DOM even if allow-scripts is not set. The allow-scripts token only controls script execution within the embedded browsing context and does not affect DOM access from the parent. allow-scripts Allows the page to run scripts (but not create pop-up windows). If this keyword is not used, this operation is not allowed. allow-storage-access-by-user-activation Allows a document loaded in the <iframe> to use the Storage Access API to request access to unpartitioned cookies. allow-top-navigation Lets the resource navigate the top-level browsing context (the one named _top). allow-top-navigation-by-user-activation Lets the resource navigate the top-level browsing context, but only if initiated by a user gesture. allow-top-navigation-to-custom-protocols Allows navigations to non-http protocols built into browser or registered by a website. This feature is also activated by allow-popups or allow-top-navigation keyword. Note: When the embedded document has the same origin as the embedding page, it is strongly discouraged to use both allow-scripts and allow-same-origin, as that lets the embedded document remove the sandbox attribute — making it no more secure than not using the sandbox attribute at all. Sandboxing is useless if the attacker can display content outside a sandboxed iframe — such as if the viewer opens the frame in a new tab. Such content should be also served from a separate origin to limit potential damage. Note: When redirecting the user, opening a popup window, or opening a new tab from an embedded page within an <iframe> with the sandbox attribute, the new browsing context is subject to the same sandbox restrictions. This can create issues — for example, if a page embedded within an <iframe> without a sandbox=\"allow-forms\" or sandbox=\"allow-popups-to-escape-sandbox\" attribute set on it opens a new site in a separate tab, form submission in that new browsing context will silently fail.",
+					"description": "Controls the restrictions applied to the content embedded in the <iframe>. The value of the attribute can either be empty to apply all restrictions, or space-separated tokens to lift particular restrictions: allow-downloads Allows downloading files through an <a> or <area> element with the download attribute, as well as through the navigation that leads to a download of a file. This works regardless of whether the user clicked on the link, or JS code initiated it without user interaction. allow-forms Allows the page to submit forms. If this keyword is not used, a form will be displayed as normal, but submitting it will not trigger input validation, send data to a web server, or close a dialog. allow-modals Allows the page to open modal windows by Window.alert(), Window.confirm(), Window.print() and Window.prompt(), while opening a <dialog> is allowed regardless of this keyword. It also allows the page to receive BeforeUnloadEvent event. allow-orientation-lock Lets the resource lock the screen orientation. allow-pointer-lock Allows the page to use the Pointer Lock API. allow-popups Allows popups (created, for example, by Window.open() or target=\"_blank\"). If this keyword is not used, such functionality will silently fail. allow-popups-to-escape-sandbox Allows a sandboxed document to open a new browsing context without forcing the sandboxing flags upon it. This will allow, for example, a third-party advertisement to be safely sandboxed without forcing the same restrictions upon the page the ad links to. If this flag is not included, a redirected page, popup window, or new tab will be subject to the same sandbox restrictions as the originating <iframe>. allow-presentation Allows embedders to have control over whether an iframe can start a presentation session. allow-same-origin If this token is not used, the resource is treated as being from a special origin that always fails the same-origin policy (potentially preventing access to data storage/cookies and some JavaScript APIs). Note: When allow-same-origin is present, a same-origin parent document can still access and interact with the iframe's DOM even if allow-scripts is not set. The allow-scripts token only controls script execution within the embedded browsing context and does not affect DOM access from the parent. allow-scripts Allows the page to run scripts (but not create pop-up windows). If this keyword is not used, this operation is not allowed. allow-storage-access-by-user-activation Allows a document loaded in the <iframe> to use the Storage Access API to request access to unpartitioned cookies. allow-top-navigation Lets the resource navigate the top-level browsing context (the one named _top). allow-top-navigation-by-user-activation Lets the resource navigate the top-level browsing context, but only if initiated by a user gesture. allow-top-navigation-to-custom-protocols Allows navigations to non-http protocols built into browser or registered by a website. This feature is also activated by allow-popups or allow-top-navigation keyword. Note: The sandbox attribute can block the browser's built-in PDF viewer. See Embedding PDFs. When the embedded document has the same origin as the embedding page, it is strongly discouraged to use both allow-scripts and allow-same-origin, as that lets the embedded document remove the sandbox attribute — making it no more secure than not using the sandbox attribute at all. Sandboxing is useless if the attacker can display content outside a sandboxed iframe — such as if the viewer opens the frame in a new tab. Such content should be also served from a separate origin to limit potential damage. Note: When redirecting the user, opening a popup window, or opening a new tab from an embedded page within an <iframe> with the sandbox attribute, the new browsing context is subject to the same sandbox restrictions. This can create issues — for example, if a page embedded within an <iframe> without a sandbox=\"allow-forms\" or sandbox=\"allow-popups-to-escape-sandbox\" attribute set on it opens a new site in a separate tab, form submission in that new browsing context will silently fail.",
 					"type": {
 						"token": {
 							"enum": [
@@ -51546,6 +51545,10 @@
 				"border": {
 					"description": "The width of a border around the image. Use the border CSS property instead.",
 					"deprecated": true
+				},
+				"controls": {
+					"description": "A boolean attribute that enables user-agent-defined control widgets on the image (e.g., a button for viewing in fullscreen). User-interaction events are suppressed when interacting with user agent controls. What forms of control are provided is implementation-defined. For example, supporting user agents may provide built-in user interfaces for interacting with spatial and panorama images.",
+					"experimental": true
 				},
 				"crossorigin": {
 					"description": "Indicates if the fetching of the image must be done using a CORS request. Image data from a CORS-enabled image returned from a CORS request can be reused in the <canvas> element without being marked \"tainted\". If the crossorigin attribute is not specified, then a non-CORS request is sent (without the Origin request header), and the browser marks the image as tainted and restricts access to its image data, preventing its usage in <canvas> elements. If the crossorigin attribute is specified, then a CORS request is sent (with the Origin request header); but if the server does not opt into allowing cross-origin access to the image data by the origin site (by not sending any Access-Control-Allow-Origin response header, or by not including the site's origin in any Access-Control-Allow-Origin response header it does send), then the browser blocks the image from loading, and logs a CORS error to the devtools console. Allowed values: anonymous A CORS request is sent with credentials omitted (that is, no cookies, X.509 certificates, or Authorization request header). use-credentials The CORS request is sent with any credentials included (that is, cookies, X.509 certificates, and the Authorization request header). If the server does not opt into sharing credentials with the origin site (by sending back the Access-Control-Allow-Credentials: true response header), then the browser marks the image as tainted and restricts access to its image data. If the attribute has an invalid value, browsers handle it as if the anonymous value was used. See CORS settings attributes for additional information."
@@ -52737,8 +52740,7 @@
 					]
 				},
 				"webkitdirectory": {
-					"description": "The Boolean webkitdirectory attribute, if present, indicates that only directories should be available to be selected by the user in the file picker interface. See HTMLInputElement.webkitdirectory for additional details and examples. Though originally implemented only for WebKit-based browsers, webkitdirectory is also usable in Microsoft Edge as well as Firefox 50 and later. However, even though it has relatively broad support, it is still not standard and should not be used unless you have no alternative.",
-					"nonStandard": true
+					"description": "The Boolean webkitdirectory attribute, if present, indicates that only directories should be available to be selected by the user in the file picker interface. See HTMLInputElement.webkitdirectory for additional details and examples. Note: webkitdirectory is defined in the File and Directory Entries API. It's named webkitdirectory because of its origins as a Chrome-specific API. It is now available in all browsers."
 				},
 				"width": {
 					"description": "Valid for the image input button only, the width is the width of the image file to display to represent the graphical submit button. See the image input type.",
@@ -53814,7 +53816,7 @@
 		{
 			"name": "optgroup",
 			"cite": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/optgroup",
-			"description": "The <optgroup> HTML element creates a grouping of options within a <select> element. In customizable <select> elements, the <legend> element is allowed as a child of <optgroup>, to provide a label that is easy to target and style. This replaces any text set in the <optgroup> element's label attribute, and it has the same semantics.",
+			"description": "The <optgroup> HTML element creates a grouping of options within a <select> element.",
 			"categories": [],
 			"contentModel": {
 				"contents": [
@@ -54721,7 +54723,7 @@
 					"description": "This Boolean attribute indicates that the user must select at least one option before the form can be submitted. The <select> has no selected options if it has no options, multiple is specified and the user deselects all options, the select's value is programmatically set to \"\", or only the placeholder label option is selected. Any option other than the placeholder label option is considered valid, even if its value is also empty. The placeholder label option is the text shown in the box before the user makes a choice, like the \"--Please choose an option--\" in the Try it demo above. Semantically, it is considered equivalent to the placeholder attribute and is not considered an actual option. It is defined as the first option in the options list which is a direct child of the <select> (not inside an <optgroup>) and has an empty string as its value. It is only relevant when the size is 1 and multiple is not specified; in all other cases, such an <option> is just a regular option due to the way the <select> is rendered."
 				},
 				"size": {
-					"description": "This attribute represents the number of options to show at once, and must be a positive integer. If the value is 1, browsers will render a drop-down list. If the value is greater than 1, browsers will render a scrolling list box that has the specified number of rows visible. If the attribute is not specified, the default value is 1. If the multiple attribute is specified, the default value is 4. However, due to backwards compatibility, the size property will always return 0 as the default value.",
+					"description": "Specifies the number of options to display in the closed state as a positive integer. If the attribute is not specified, the default value is 1, unless the multiple attribute is specified, in which case the default value is 4. If the value is greater than 1 or the multiple attribute is present, browsers render a scrolling list box that has the specified number of rows visible; otherwise the options render as a drop-down list. For backwards compatibility, the size property always returns 0 as the default value.",
 					"type": {
 						"type": "integer",
 						"gt": 0
@@ -54935,7 +54937,7 @@
 			"name": "style",
 			"cite": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/style",
 			"description": "The <style> HTML element contains style information for a document, or part of a document. It contains CSS, which is applied to the contents of the document containing the <style> element.",
-			"categories": ["#metadata"],
+			"categories": ["#metadata", "#flow"],
 			"contentModel": {
 				"contents": [
 					{
@@ -57583,40 +57585,9 @@
 				"#XLinkAttrs": ["xlink:href", "xlink:title"]
 			},
 			"attributes": {
-				"download": {
-					"description": "Instructs browsers to download a URL instead of navigating to it, so the user will be prompted to save it as a local file. Value type: <string>; Default value: none; Animatable: no"
-				},
-				"href": {
-					"description": "The URL or URL fragment the hyperlink points to. Value type: <URL>; Default value: none; Animatable: yes"
-				},
-				"hreflang": {
-					"description": "The human language of the URL or URL fragment that the hyperlink points to. Value type: <string>; Default value: none; Animatable: no"
-				},
 				"interestfor": {
-					"description": "Defines the <a> element as an interest invoker. Its value is the id of a target element that will be affected in some way (normally shown or hidden) when interest is shown or lost on the invoker element (for example, by hovering/unhovering or focusing/blurring it). See Using interest invokers for more details and examples. Value type: <string>; Default value: none; Animatable: no",
-					"experimental": true,
-					"nonStandard": true,
-					"type": "DOMID"
-				},
-				"ping": {
-					"description": "A space-separated list of URLs to which, when the hyperlink is followed, POST requests with the body PING will be sent by the browser (in the background). Typically used for tracking. For a more widely-supported feature addressing the same use cases, see Navigator.sendBeacon(). Value type: <list-of-URLs>; Default value: none; Animatable: no",
+					"type": "DOMID",
 					"experimental": true
-				},
-				"referrerpolicy": {
-					"description": "Which referrer to send when fetching the URL. Value type: no-referrer | no-referrer-when-downgrade | same-origin | origin | strict-origin | origin-when-cross-origin | strict-origin-when-cross-origin | unsafe-url; Default value: none; Animatable: no"
-				},
-				"rel": {
-					"description": "The relationship of the target object to the link object. Value type: <list-of-Link-Types>; Default value: none; Animatable: no"
-				},
-				"target": {
-					"description": "Where to display the linked URL. Value type: _self | _parent | _top | _blank | <XML-Name>; Default value: _self; Animatable: yes"
-				},
-				"type": {
-					"description": "A MIME type for the linked URL. Value type: <string>; Default value: none; Animatable: no"
-				},
-				"xlink:href": {
-					"description": "The URL or URL fragment that the hyperlink points to. May be required for backwards compatibility for older browsers. Value type: <URL>; Default value: none; Animatable: yes",
-					"deprecated": true
 				}
 			}
 		},
@@ -57790,7 +57761,6 @@
 			},
 			"attributes": {
 				"keyPoints": {
-					"description": "This attribute indicates, in the range [0,1], how far the object is along the path for each associated value in keyTimes. Value type: <number>*; Default value: none; Animatable: no",
 					"type": "<key-points>"
 				},
 				"origin": {
@@ -57798,11 +57768,9 @@
 					"defaultValue": "default"
 				},
 				"path": {
-					"description": "This attribute defines the path of the motion, using the same syntax as the d attribute. Value type: <string>; Default value: none; Animatable: no",
 					"type": "<svg-path>"
 				},
 				"rotate": {
-					"description": "This attribute defines a rotation applied to the element animated along a path, usually to make it pointing in the direction of the animation. Value type: <number> | auto | auto-reverse; Default value: 0; Animatable: no",
 					"type": "<rotate>"
 				}
 			}
@@ -57965,19 +57933,9 @@
 				]
 			},
 			"attributes": {
-				"cx": {
-					"description": "The x-axis coordinate of the center of the circle. Value type: <length> | <percentage>; Default value: 0; Animatable: yes"
-				},
-				"cy": {
-					"description": "The y-axis coordinate of the center of the circle. Value type: <length> | <percentage>; Default value: 0; Animatable: yes"
-				},
 				"pathLength": {
-					"description": "The total length for the circle's circumference, in user units. Value type: <number>; Default value: none; Animatable: yes",
 					"type": "<number>",
 					"animatable": true
-				},
-				"r": {
-					"description": "The radius of the circle. A value lower or equal to zero disables rendering of the circle. Value type: <length> | <percentage>; Default value: 0; Animatable: yes"
 				}
 			}
 		},
@@ -58076,7 +58034,6 @@
 			},
 			"attributes": {
 				"clipPathUnits": {
-					"description": "Defines the coordinate system for the contents of the <clipPath> element. Value type: userSpaceOnUse | objectBoundingBox; Default value: userSpaceOnUse; Animatable: yes",
 					"type": {
 						"enum": ["userSpaceOnUse", "objectBoundingBox"],
 						"disallowToSurroundBySpaces": false
@@ -58373,22 +58330,9 @@
 				]
 			},
 			"attributes": {
-				"cx": {
-					"description": "The x position of the center of the ellipse. Value type: <length> | <percentage>; Default value: 0; Animatable: yes"
-				},
-				"cy": {
-					"description": "The y position of the center of the ellipse. Value type: <length> | <percentage>; Default value: 0; Animatable: yes"
-				},
 				"pathLength": {
-					"description": "This attribute lets specify the total length for the path, in user units. Value type: <number>; Default value: none; Animatable: yes",
 					"type": "<number>",
 					"animatable": true
-				},
-				"rx": {
-					"description": "The radius of the ellipse on the x axis. Value type: auto | <length> | <percentage>; Default value: auto; Animatable: yes"
-				},
-				"ry": {
-					"description": "The radius of the ellipse on the y axis. Value type: auto | <length> | <percentage>; Default value: auto; Animatable: yes"
 				}
 			}
 		},
@@ -60892,20 +60836,7 @@
 					"writing-mode"
 				]
 			},
-			"attributes": {
-				"height": {
-					"description": "The height of the foreignObject. Value type: <length> | <percentage>; Default value: auto; Animatable: yes"
-				},
-				"width": {
-					"description": "The width of the foreignObject. Value type: <length> | <percentage>; Default value: auto; Animatable: yes"
-				},
-				"x": {
-					"description": "The x coordinate of the foreignObject. Value type: <length> | <percentage>; Default value: 0; Animatable: yes"
-				},
-				"y": {
-					"description": "The y coordinate of the foreignObject. Value type: <length> | <percentage>; Default value: 0; Animatable: yes"
-				}
-			}
+			"attributes": {}
 		},
 		{
 			"name": "svg:g",
@@ -61137,7 +61068,6 @@
 			},
 			"attributes": {
 				"crossorigin": {
-					"description": "Defines the value of the credentials flag for CORS requests. Value type: [ anonymous | use-credentials ]?; Default value: None; Animatable: yes",
 					"type": {
 						"enum": ["", "anonymous", "use-credentials"],
 						"sameStates": {
@@ -61145,38 +61075,12 @@
 						}
 					}
 				},
-				"decoding": {
-					"description": "Provides a hint to the browser as to whether it should perform image decoding synchronously or asynchronously. Value type: async | sync | auto; Default value: auto; Animatable: yes"
-				},
-				"fetchpriority": {
-					"description": "Provides a hint of the relative priority to use when fetching an external image. Allowed values: high Fetches the external image at a high priority relative to other external resources. low Fetches the external image at a low priority relative to other external resources. auto Doesn't set a preference for the fetch priority. It is used if no value or an invalid value is set. This is the default.",
-					"experimental": true,
-					"nonStandard": true
-				},
-				"height": {
-					"description": "The height the image renders at. Unlike HTML's <img>, this attribute is required. Value type: <length> | <percentage>; Default value: auto; Animatable: yes"
-				},
 				"href": {
-					"description": "Points at a URL for the image file. Value type: <URL>; Default value: none; Animatable: no",
 					"type": "URL"
 				},
 				"preserveAspectRatio": {
-					"description": "Controls how the image is scaled. Value type: (none | xMinYMin | xMidYMin | xMaxYMin | xMinYMid | xMidYMid | xMaxYMid | xMinYMax | xMidYMax | xMaxYMax) (meet | slice)?; Default value: xMidYMid meet; Animatable: yes",
 					"type": "<preserve-aspect-ratio>",
 					"defaultValue": "xMidYMid meet"
-				},
-				"width": {
-					"description": "The width the image renders at. Unlike HTML's <img>, this attribute is required. Value type: <length> | <percentage>; Default value: auto; Animatable: yes"
-				},
-				"x": {
-					"description": "Positions the image horizontally from the origin. Value type: <length> | <percentage>; Default value: 0; Animatable: yes"
-				},
-				"xlink:href": {
-					"description": "Points at a URL for the image file. Value type: <URL>; Default value: none; Animatable: no",
-					"deprecated": true
-				},
-				"y": {
-					"description": "Positions the image vertically from the origin. Value type: <length> | <percentage>; Default value: 0; Animatable: yes"
 				}
 			}
 		},
@@ -61289,30 +61193,25 @@
 			},
 			"attributes": {
 				"pathLength": {
-					"description": "Defines the total path length in user units. Value type: <number>; Default value: none; Animatable: yes",
 					"type": "<number>",
 					"animatable": true
 				},
 				"x1": {
-					"description": "Defines the x-axis coordinate of the line starting point. Value type: <length> | <percentage> | <number>; Default value: 0; Animatable: yes",
 					"type": ["<svg-length>", "<percentage>", "<number>"],
 					"defaultValue": "0",
 					"animatable": true
 				},
 				"x2": {
-					"description": "Defines the x-axis coordinate of the line ending point. Value type: <length> | <percentage> | <number>; Default value: 0; Animatable: yes",
 					"type": ["<svg-length>", "<percentage>", "<number>"],
 					"defaultValue": "0",
 					"animatable": true
 				},
 				"y1": {
-					"description": "Defines the y-axis coordinate of the line starting point. Value type: <length> | <percentage> | <number>; Default value: 0; Animatable: yes",
 					"type": ["<svg-length>", "<percentage>", "<number>"],
 					"defaultValue": "0",
 					"animatable": true
 				},
 				"y2": {
-					"description": "Defines the y-axis coordinate of the line ending point. Value type: <length> | <percentage> | <number>; Default value: 0; Animatable: yes",
 					"type": ["<svg-length>", "<percentage>", "<number>"],
 					"defaultValue": "0",
 					"animatable": true
@@ -61421,12 +61320,10 @@
 			},
 			"attributes": {
 				"gradientTransform": {
-					"description": "This attribute provides additional transformation to the gradient coordinate system. Value type: <transform-list>; Default value: identity transform; Animatable: yes",
 					"type": "<transform-list>",
 					"animatable": true
 				},
 				"gradientUnits": {
-					"description": "This attribute defines the coordinate system for attributes x1, x2, y1, y2 Value type: userSpaceOnUse | objectBoundingBox; Default value: objectBoundingBox; Animatable: yes",
 					"type": {
 						"enum": ["userSpaceOnUse", "objectBoundingBox"],
 						"disallowToSurroundBySpaces": false
@@ -61435,12 +61332,10 @@
 					"animatable": true
 				},
 				"href": {
-					"description": "This attribute defines a reference to another <linearGradient> element that will be used as a template. Value type: <URL>; Default value: none; Animatable: yes",
 					"type": "URL",
 					"animatable": true
 				},
 				"spreadMethod": {
-					"description": "This attribute indicates how the gradient behaves if it starts or ends inside the bounds of the shape containing the gradient. Value type: pad | reflect | repeat; Default value: pad; Animatable: yes",
 					"type": {
 						"enum": ["pad", "reflect", "repeat"],
 						"disallowToSurroundBySpaces": false
@@ -61449,29 +61344,21 @@
 					"animatable": true
 				},
 				"x1": {
-					"description": "This attribute defines the x coordinate of the starting point of the vector gradient along which the linear gradient is drawn. Value type: <length>; Default value: 0%; Animatable: yes",
 					"type": ["<svg-length>", "<percentage>"],
 					"defaultValue": "0%",
 					"animatable": true
 				},
 				"x2": {
-					"description": "This attribute defines the x coordinate of the ending point of the vector gradient along which the linear gradient is drawn. Value type: <length>; Default value: 100%; Animatable: yes",
 					"type": ["<svg-length>", "<percentage>"],
 					"defaultValue": "100%",
 					"animatable": true
 				},
-				"xlink:href": {
-					"description": "An <IRI> reference to another <linearGradient> element that will be used as a template. Value type: <IRI>; Default value: none; Animatable: yes",
-					"deprecated": true
-				},
 				"y1": {
-					"description": "This attribute defines the y coordinate of the starting point of the vector gradient along which the linear gradient is drawn. Value type: <length>; Default value: 0%; Animatable: yes",
 					"type": ["<svg-length>", "<percentage>"],
 					"defaultValue": "0%",
 					"animatable": true
 				},
 				"y2": {
-					"description": "This attribute defines the y coordinate of the ending point of the vector gradient along which the linear gradient is drawn. Value type: <length>; Default value: 0%; Animatable: yes",
 					"type": ["<svg-length>", "<percentage>"],
 					"defaultValue": "0%",
 					"animatable": true
@@ -61590,13 +61477,11 @@
 			},
 			"attributes": {
 				"markerHeight": {
-					"description": "This attribute defines the height of the marker viewport. Value type: <length>; Default value: 3; Animatable: yes",
 					"type": ["<svg-length>", "<percentage>", "<number>"],
 					"defaultValue": "3",
 					"animatable": true
 				},
 				"markerUnits": {
-					"description": "This attribute defines the coordinate system for the attributes markerWidth, markerHeight and the contents of the <marker>. Value type: userSpaceOnUse | strokeWidth; Default value: strokeWidth; Animatable: yes",
 					"type": {
 						"enum": ["userSpaceOnUse", "strokeWidth"],
 						"disallowToSurroundBySpaces": false
@@ -61604,13 +61489,11 @@
 					"defaultValue": "strokeWidth"
 				},
 				"markerWidth": {
-					"description": "This attribute defines the width of the marker viewport. Value type: <length>; Default value: 3; Animatable: yes",
 					"type": ["<svg-length>", "<percentage>", "<number>"],
 					"defaultValue": "3",
 					"animatable": true
 				},
 				"orient": {
-					"description": "This attribute defines the orientation of the marker relative to the shape it is attached to. Value type: auto | auto-start-reverse | <angle>; Default value: 0; Animatable: yes",
 					"type": [
 						{
 							"enum": ["auto", "auto-start-reverse"],
@@ -61623,13 +61506,11 @@
 					"animatable": true
 				},
 				"preserveAspectRatio": {
-					"description": "This attribute defines how the svg fragment must be deformed if it is embedded in a container with a different aspect ratio. Value type: (none | xMinYMin | xMidYMin | xMaxYMin | xMinYMid | xMidYMid | xMaxYMid | xMinYMax | xMidYMax | xMaxYMax) (meet | slice)?; Default value: xMidYMid meet; Animatable: yes",
 					"type": "<preserve-aspect-ratio>",
 					"defaultValue": "xMidYMid meet",
 					"animatable": true
 				},
 				"refX": {
-					"description": "This attribute defines the x coordinate for the reference point of the marker. Value type: left | center | right | <coordinate>; Default value: 0; Animatable: yes",
 					"type": [
 						"<percentage>",
 						"<number>",
@@ -61642,7 +61523,6 @@
 					"animatable": true
 				},
 				"refY": {
-					"description": "This attribute defines the y coordinate for the reference point of the marker. Value type: top | center | bottom | <coordinate>; Default value: 0; Animatable: yes",
 					"type": [
 						"<percentage>",
 						"<number>",
@@ -61655,7 +61535,6 @@
 					"animatable": true
 				},
 				"viewBox": {
-					"description": "This attribute defines the bound of the SVG viewport for the current SVG fragment. Value type: <list-of-numbers>; Default value: none; Animatable: yes",
 					"type": "<view-box>",
 					"animatable": true
 				}
@@ -61773,14 +61652,9 @@
 			},
 			"attributes": {
 				"height": {
-					"description": "This attribute defines the height of the masking area. Value type: <length>; Default value: 120%; Animatable: yes",
 					"defaultValue": "120%"
 				},
-				"mask-type": {
-					"description": "This attribute defines the mask mode for the contents of the <mask>. Value type: alpha | luminance; Default value: luminance; Animatable: yes"
-				},
 				"maskContentUnits": {
-					"description": "This attribute defines the coordinate system for the contents of the <mask>. Value type: userSpaceOnUse | objectBoundingBox; Default value: userSpaceOnUse; Animatable: yes",
 					"type": {
 						"enum": ["userSpaceOnUse", "objectBoundingBox"]
 					},
@@ -61788,7 +61662,6 @@
 					"animatable": true
 				},
 				"maskUnits": {
-					"description": "This attribute defines the coordinate system for attributes x, y, width and height on the <mask>. Value type: userSpaceOnUse | objectBoundingBox; Default value: objectBoundingBox; Animatable: yes",
 					"type": {
 						"enum": ["userSpaceOnUse", "objectBoundingBox"],
 						"disallowToSurroundBySpaces": false
@@ -61797,15 +61670,12 @@
 					"animatable": true
 				},
 				"width": {
-					"description": "This attribute defines the width of the masking area. Value type: <length>; Default value: 120%; Animatable: yes",
 					"defaultValue": "120%"
 				},
 				"x": {
-					"description": "This attribute defines the x-axis coordinate of the top-left corner of the masking area. Value type: <coordinate>; Default value: -10%; Animatable: yes",
 					"defaultValue": "-10%"
 				},
 				"y": {
-					"description": "This attribute defines the y-axis coordinate of the top-left corner of the masking area. Value type: <coordinate>; Default value: -10%; Animatable: yes",
 					"defaultValue": "-10%"
 				}
 			}
@@ -61972,11 +61842,7 @@
 				"#XLinkAttrs": ["xlink:href", "xlink:title"]
 			},
 			"attributes": {
-				"d": {
-					"description": "This attribute defines the shape of the path. Value type: <string>; Default value: ''; Animatable: yes"
-				},
 				"pathLength": {
-					"description": "This attribute lets authors specify the total length for the path, in user units. Value type: <number>; Default value: none; Animatable: yes",
 					"type": "<number>",
 					"animatable": true
 				}
@@ -62094,16 +61960,13 @@
 			},
 			"attributes": {
 				"height": {
-					"description": "This attribute determines the height of the pattern tile. Value type: <length>; Default value: 0; Animatable: yes",
 					"defaultValue": "0"
 				},
 				"href": {
-					"description": "This attribute reference a template pattern that provides default values for the <pattern> attributes. Value type: <URL>; Default value: none; Animatable: yes",
 					"type": "URL",
 					"animatable": true
 				},
 				"patternContentUnits": {
-					"description": "This attribute defines the coordinate system for the contents of the <pattern>. Value type: userSpaceOnUse | objectBoundingBox; Default value: userSpaceOnUse; Animatable: yes Note: This attribute has no effect if a viewBox attribute is specified on the <pattern> element.",
 					"type": {
 						"enum": ["userSpaceOnUse", "objectBoundingBox"],
 						"disallowToSurroundBySpaces": false
@@ -62112,12 +61975,10 @@
 					"animatable": true
 				},
 				"patternTransform": {
-					"description": "This attribute contains the definition of an optional additional transformation from the pattern coordinate system onto the target coordinate system. Value type: <transform-list>; Default value: identity transform; Animatable: yes",
 					"type": "<transform-list>",
 					"animatable": true
 				},
 				"patternUnits": {
-					"description": "This attribute defines the coordinate system for attributes x, y, width, and height. Value type: userSpaceOnUse | objectBoundingBox; Default value: objectBoundingBox; Animatable: yes",
 					"type": {
 						"enum": ["userSpaceOnUse", "objectBoundingBox"],
 						"disallowToSurroundBySpaces": false
@@ -62126,29 +61987,16 @@
 					"animatable": true
 				},
 				"preserveAspectRatio": {
-					"description": "This attribute defines how the SVG fragment must be deformed if it is embedded in a container with a different aspect ratio. Value type: (none | xMinYMin | xMidYMin | xMaxYMin | xMinYMid | xMidYMid | xMaxYMid | xMinYMax | xMidYMax | xMaxYMax) (meet | slice)?; Default value: xMidYMid meet; Animatable: yes",
 					"type": "<preserve-aspect-ratio>",
 					"defaultValue": "xMidYMid meet",
 					"animatable": true
 				},
 				"viewBox": {
-					"description": "This attribute defines the bound of the SVG viewport for the pattern fragment. Value type: <list-of-numbers>; Default value: none; Animatable: yes",
 					"type": "<view-box>",
 					"animatable": true
 				},
 				"width": {
-					"description": "This attribute determines the width of the pattern tile. Value type: <length>; Default value: 0; Animatable: yes",
 					"defaultValue": "0"
-				},
-				"x": {
-					"description": "This attribute determines the x coordinate shift of the pattern tile. Value type: <length>; Default value: 0; Animatable: yes"
-				},
-				"xlink:href": {
-					"description": "This attribute references a template pattern that provides default values for the <pattern> attributes. Value type: <URL>; Default value: none; Animatable: yes Note: For browsers implementing href, if both href and xlink:href are set, xlink:href will be ignored and only href will be used.",
-					"deprecated": true
-				},
-				"y": {
-					"description": "This attribute determines the y coordinate shift of the pattern tile. Value type: <length>; Default value: 0; Animatable: yes"
 				}
 			}
 		},
@@ -62261,12 +62109,10 @@
 			},
 			"attributes": {
 				"pathLength": {
-					"description": "This attribute lets specify the total length for the path, in user units. Value type: <number>; Default value: none; Animatable: yes",
 					"type": "<number>",
 					"animatable": true
 				},
 				"points": {
-					"description": "This attribute defines the list of points (pairs of x,y absolute coordinates) required to draw the polygon. Value type: <number>+; Default value: \"\"; Animatable: yes",
 					"type": "<points>",
 					"animatable": true
 				}
@@ -62381,12 +62227,10 @@
 			},
 			"attributes": {
 				"pathLength": {
-					"description": "This attribute lets specify the total length for the path, in user units. Value type: <number>; Default value: none; Animatable: yes",
 					"type": "<number>",
 					"animatable": true
 				},
 				"points": {
-					"description": "This attribute defines the list of points (pairs of x,y absolute coordinates) required to draw the polyline Value type: <number>+; Default value: \"\"; Animatable: yes",
 					"type": "<points>",
 					"animatable": true
 				}
@@ -62494,40 +62338,33 @@
 			},
 			"attributes": {
 				"cx": {
-					"description": "This attribute defines the x coordinate of the end circle of the radial gradient. Value type: <length>; Default value: 50%; Animatable: yes",
 					"type": ["<svg-length>", "<percentage>"],
 					"defaultValue": "50%",
 					"animatable": true
 				},
 				"cy": {
-					"description": "This attribute defines the y coordinate of the end circle of the radial gradient. Value type: <length>; Default value: 50%; Animatable: yes",
 					"type": ["<svg-length>", "<percentage>"],
 					"defaultValue": "50%",
 					"animatable": true
 				},
 				"fr": {
-					"description": "This attribute defines the radius of the start circle of the radial gradient. The gradient will be drawn such that the 0% <stop> is mapped to the perimeter of the start circle. Value type: <length>; Default value: 0%; Animatable: yes",
 					"type": ["<svg-length>", "<percentage>"],
 					"defaultValue": "0%",
 					"animatable": true
 				},
 				"fx": {
-					"description": "This attribute defines the x coordinate of the start circle of the radial gradient. Value type: <length>; Default value: Same as cx; Animatable: yes",
 					"type": ["<svg-length>", "<percentage>"],
 					"animatable": true
 				},
 				"fy": {
-					"description": "This attribute defines the y coordinate of the start circle of the radial gradient. Value type: <length>; Default value: Same as cy; Animatable: yes",
 					"type": ["<svg-length>", "<percentage>"],
 					"animatable": true
 				},
 				"gradientTransform": {
-					"description": "This attribute provides additional transformation to the gradient coordinate system. Value type: <transform-list>; Default value: identity transform; Animatable: yes",
 					"type": "<transform-list>",
 					"animatable": true
 				},
 				"gradientUnits": {
-					"description": "This attribute defines the coordinate system for attributes cx, cy, r, fx, fy, fr Value type: userSpaceOnUse | objectBoundingBox; Default value: objectBoundingBox; Animatable: yes",
 					"type": {
 						"enum": ["userSpaceOnUse", "objectBoundingBox"],
 						"disallowToSurroundBySpaces": false
@@ -62536,28 +62373,21 @@
 					"animatable": true
 				},
 				"href": {
-					"description": "This attribute defines a reference to another <radialGradient> element that will be used as a template. Value type: <URL>; Default value: none; Animatable: yes",
 					"type": "URL",
 					"animatable": true
 				},
 				"r": {
-					"description": "This attribute defines the radius of the end circle of the radial gradient. The gradient will be drawn such that the 100% <stop> is mapped to the perimeter of the end circle. Value type: <length>; Default value: 50%; Animatable: yes",
 					"type": ["<svg-length>", "<percentage>"],
 					"defaultValue": "50%",
 					"animatable": true
 				},
 				"spreadMethod": {
-					"description": "This attribute indicates how the gradient behaves if it starts or ends inside the bounds of the shape containing the gradient. Value type: pad | reflect | repeat; Default value: pad; Animatable: yes",
 					"type": {
 						"enum": ["pad", "reflect", "repeat"],
 						"disallowToSurroundBySpaces": false
 					},
 					"defaultValue": "pad",
 					"animatable": true
-				},
-				"xlink:href": {
-					"description": "An <IRI> reference to another <radialGradient> element that will be used as a template. Value type: <IRI>; Default value: none; Animatable: yes",
-					"deprecated": true
 				}
 			}
 		},
@@ -62675,28 +62505,9 @@
 				]
 			},
 			"attributes": {
-				"height": {
-					"description": "The height of the rect. Value type: auto | <length> | <percentage>; Default value: auto; Animatable: yes"
-				},
 				"pathLength": {
-					"description": "The total length of the rectangle's perimeter, in user units. Value type: <number>; Default value: none; Animatable: yes",
 					"type": "<number>",
 					"animatable": true
-				},
-				"rx": {
-					"description": "The horizontal corner radius of the rect. Defaults to ry if it is specified. Value type: auto | <length> | <percentage>; Default value: auto; Animatable: yes"
-				},
-				"ry": {
-					"description": "The vertical corner radius of the rect. Defaults to rx if it is specified. Value type: auto | <length> | <percentage>; Default value: auto; Animatable: yes"
-				},
-				"width": {
-					"description": "The width of the rect. Value type: auto | <length> | <percentage>; Default value: auto; Animatable: yes"
-				},
-				"x": {
-					"description": "The x coordinate of the rect. Value type: <length> | <percentage>; Default value: 0; Animatable: yes"
-				},
-				"y": {
-					"description": "The y coordinate of the rect. Value type: <length> | <percentage>; Default value: 0; Animatable: yes"
 				}
 			}
 		},
@@ -62725,12 +62536,9 @@
 			},
 			"attributes": {
 				"async": {
-					"description": "If the async attribute is present, then the external script will be fetched in parallel to parsing and evaluated as soon as it is available. Equivalent to the async attribute on the HTML <script> element. Value type: boolean; Default value: none; Animatable: no",
-					"experimental": true,
 					"type": "Boolean"
 				},
 				"crossorigin": {
-					"description": "This attribute defines CORS settings as define for the HTML <script> element. Value type: [ anonymous | use-credentials ]?; Default value: ?; Animatable: yes",
 					"type": {
 						"enum": ["anonymous", "use-credentials", ""],
 						"disallowToSurroundBySpaces": false
@@ -62738,27 +62546,14 @@
 					"animatable": true
 				},
 				"defer": {
-					"description": "If the defer attribute is present, then the external script will be executed after the document has been parsed, but before firing DOMContentLoaded. Equivalent to the defer attribute on the HTML <script> element. Value type: boolean; Default value: none; Animatable: no",
-					"experimental": true,
 					"type": "Boolean"
 				},
-				"fetchpriority": {
-					"description": "Provides a hint of the relative priority to use when fetching an external script. Allowed values: high Fetches the external script at a high priority relative to other external scripts. low Fetches the external script at a low priority relative to other external scripts. auto Doesn't set a preference for the fetch priority. It is used if no value or an invalid value is set. This is the default.",
-					"experimental": true,
-					"nonStandard": true
-				},
 				"href": {
-					"description": "The URL to the script to load. Value type: <URL>; Default value: none; Animatable: no",
 					"type": "URL"
 				},
 				"type": {
-					"description": "This attribute defines type of the script language to use. Value type: <media-type>; Default value: application/ecmascript; Animatable: no",
 					"type": "MIMEType",
 					"defaultValue": "application/ecmascript"
-				},
-				"xlink:href": {
-					"description": "The URL to the script to load. Value type: <URL>; Default value: none; Animatable: no",
-					"deprecated": true
 				}
 			}
 		},
@@ -62801,7 +62596,6 @@
 			},
 			"attributes": {
 				"to": {
-					"description": "This attribute defines the value to be applied to the target attribute for the duration of the animation. The value must match the requirements of the target attribute. Value type: <anything>; Default value: none; Animatable: no",
 					"type": "NoEmptyAny"
 				}
 			}
@@ -62900,19 +62694,16 @@
 			},
 			"attributes": {
 				"offset": {
-					"description": "This attribute defines where the gradient stop is placed along the gradient vector. Value type: <number> | <percentage>; Default value: 0; Animatable: yes",
 					"type": ["<number>", "<percentage>"],
 					"defaultValue": "0",
 					"animatable": true
 				},
 				"stop-color": {
-					"description": "This attribute defines the color of the gradient stop. It can be used as a CSS property. Value type: <color>; Default value: black; Animatable: yes",
 					"type": "<color>",
 					"defaultValue": "black",
 					"animatable": true
 				},
 				"stop-opacity": {
-					"description": "This attribute defines the opacity of the gradient stop. It can be used as a CSS property. Value type: <opacity-value>; Default value: 1; Animatable: yes",
 					"type": "<'opacity'>",
 					"defaultValue": "1",
 					"animatable": true
@@ -62943,16 +62734,13 @@
 			},
 			"attributes": {
 				"media": {
-					"description": "This attribute defines to which media the style applies. Value type: <media-query-list>; Default value: all; Animatable: no",
 					"type": "MediaQueryList",
 					"defaultValue": "all"
 				},
 				"title": {
-					"description": "This attribute is the title of the style sheet which can be used to switch between alternate style sheets. Value type: <string>; Default value: none; Animatable: no",
 					"type": "Any"
 				},
 				"type": {
-					"description": "This attribute defines type of the style sheet language to use as a media type string. Value type: <media-type>; Default value: text/css; Animatable: no",
 					"type": "MIMEType",
 					"defaultValue": "text/css"
 				}
@@ -63080,9 +62868,8 @@
 			},
 			"attributes": {
 				"baseProfile": {
-					"description": "The minimum SVG language profile that the document requires. Value type: <string>; Default value: none; Animatable: no",
-					"deprecated": true,
-					"type": "Any"
+					"type": "Any",
+					"deprecated": true
 				},
 				"contentScriptType": {
 					"type": "Any",
@@ -63095,37 +62882,26 @@
 					"deprecated": true
 				},
 				"height": {
-					"description": "The displayed height of the rectangular viewport. (Not the height of its coordinate system.) Value type: <length> | <percentage>; Default value: auto; Animatable: yes",
 					"defaultValue": "auto"
 				},
 				"onunload": {
 					"type": "FunctionBody"
 				},
 				"preserveAspectRatio": {
-					"description": "How the svg fragment must be deformed if it is displayed with a different aspect ratio. Value type: (none | xMinYMin | xMidYMin | xMaxYMin | xMinYMid | xMidYMid | xMaxYMid | xMinYMax | xMidYMax | xMaxYMax) (meet | slice)?; Default value: xMidYMid meet; Animatable: yes",
 					"type": "<preserve-aspect-ratio>",
 					"defaultValue": "xMidYMid meet",
 					"animatable": true
 				},
 				"version": {
-					"description": "Which version of SVG is used for the inner content of the element. Value type: <number>; Default value: none; Animatable: no",
-					"deprecated": true,
-					"type": "Any"
+					"type": "Any",
+					"deprecated": true
 				},
 				"viewBox": {
-					"description": "The SVG viewport coordinates for the current SVG fragment. Value type: <list-of-numbers>; Default value: none; Animatable: yes",
 					"type": "<view-box>",
 					"animatable": true
 				},
 				"width": {
-					"description": "The displayed width of the rectangular viewport. (Not the width of its coordinate system.) Value type: <length> | <percentage>; Default value: auto; Animatable: yes",
 					"defaultValue": "auto"
-				},
-				"x": {
-					"description": "The displayed x coordinate of the svg container. No effect on outermost svg elements. Value type: <length> | <percentage>; Default value: 0; Animatable: yes"
-				},
-				"y": {
-					"description": "The displayed y coordinate of the svg container. No effect on outermost svg elements. Value type: <length> | <percentage>; Default value: 0; Animatable: yes"
 				}
 			}
 		},
@@ -63235,14 +63011,7 @@
 					"writing-mode"
 				]
 			},
-			"attributes": {
-				"requiredExtensions": {
-					"description": "A space-separated list of URL values referencing the language extensions the user agent must support for the element to be rendered."
-				},
-				"systemLanguage": {
-					"description": "A comma-separated list of supported language tags."
-				}
-			}
+			"attributes": {}
 		},
 		{
 			"name": "svg:symbol",
@@ -63291,16 +63060,11 @@
 				"#SVGPresentationAttrs": ["x", "y", "width", "height"]
 			},
 			"attributes": {
-				"height": {
-					"description": "This attribute determines the height of the symbol. Value type: <length> | <percentage>; Default value: auto; Animatable: yes"
-				},
 				"preserveAspectRatio": {
-					"description": "This attribute defines how the svg fragment must be deformed if it is embedded in a container with a different aspect ratio. Value type: (none | xMinYMin | xMidYMin | xMaxYMin | xMinYMid | xMidYMid | xMaxYMid | xMinYMax | xMidYMax | xMaxYMax) (meet | slice)?; Default value: xMidYMid meet; Animatable: yes",
 					"type": "<preserve-aspect-ratio>",
 					"defaultValue": "xMidYMid meet"
 				},
 				"refX": {
-					"description": "This attribute determines the x coordinate of the reference point of the symbol. Value type: <length> | <percentage> | left | center | right; Default value: None; Animatable: yes",
 					"type": [
 						"<svg-length>",
 						"<percentage>",
@@ -63311,7 +63075,6 @@
 					]
 				},
 				"refY": {
-					"description": "This attribute determines the y coordinate of the reference point of the symbol. Value type: <length> | <percentage> | top | center | bottom; Default value: None; Animatable: yes",
 					"type": [
 						"<svg-length>",
 						"<percentage>",
@@ -63322,17 +63085,7 @@
 					]
 				},
 				"viewBox": {
-					"description": "This attribute defines the bound of the SVG viewport for the current symbol. Value type: <list-of-numbers>; Default value: none; Animatable: yes",
 					"type": "<view-box>"
-				},
-				"width": {
-					"description": "This attribute determines the width of the symbol. Value type: <length> | <percentage>; Default value: auto; Animatable: yes"
-				},
-				"x": {
-					"description": "This attribute determines the x coordinate of the symbol. Value type: <length> | <percentage>; Default value: 0; Animatable: yes"
-				},
-				"y": {
-					"description": "This attribute determines the y coordinate of the symbol. Value type: <length> | <percentage>; Default value: 0; Animatable: yes"
 				}
 			}
 		},
@@ -63448,17 +63201,14 @@
 			},
 			"attributes": {
 				"dx": {
-					"description": "Shifts the text position horizontally from a previous text element, or shifts the position of each individual glyph if a list of values is provided. Value type: List of (<length> | <percentage>); Default value: none; Animatable: yes",
 					"type": "<text-coordinate>",
 					"animatable": true
 				},
 				"dy": {
-					"description": "Shifts the text position vertically from a previous text element, or shifts the position of each individual glyph if a list of values is provided. Value type: List of (<length> | <percentage>); Default value: none; Animatable: yes",
 					"type": "<text-coordinate>",
 					"animatable": true
 				},
 				"lengthAdjust": {
-					"description": "How the text is stretched or compressed to fit the width defined by the textLength attribute. Value type: spacing | spacingAndGlyphs; Default value: spacing; Animatable: yes",
 					"type": {
 						"enum": ["spacing", "spacingAndGlyphs"],
 						"disallowToSurroundBySpaces": false
@@ -63467,23 +63217,19 @@
 					"animatable": true
 				},
 				"rotate": {
-					"description": "Rotates orientation of each individual glyph. Can rotate glyphs individually. Value type: <list-of-number>; Default value: none; Animatable: yes",
 					"type": "<list-of-numbers>",
 					"animatable": true
 				},
 				"textLength": {
-					"description": "A width that the text should be scaled to fit. Value type: <length> | <percentage>; Default value: none; Animatable: yes",
 					"type": ["<svg-length>", "<percentage>"],
 					"animatable": true
 				},
 				"x": {
-					"description": "The x coordinate of the starting point of the text baseline, or the x coordinate of each individual glyph if a list of values is provided. Value type: List of (<length> | <percentage>); Default value: 0; Animatable: yes",
 					"type": "<text-coordinate>",
 					"defaultValue": "0",
 					"animatable": true
 				},
 				"y": {
-					"description": "The y coordinate of the starting point of the text baseline, or the y coordinate of each individual glyph if a list of values is provided. Value type: List of (<length> | <percentage>); Default value: 0; Animatable: yes",
 					"type": "<text-coordinate>",
 					"defaultValue": "0",
 					"animatable": true
@@ -63604,12 +63350,10 @@
 			},
 			"attributes": {
 				"href": {
-					"description": "The URL to the path or basic shape on which to render the text. If the path attribute is set, href has no effect. Value type: <URL>; Default value: none; Animatable: yes",
 					"type": "URL",
 					"animatable": true
 				},
 				"lengthAdjust": {
-					"description": "Where length adjustment should be applied to the text: the space between glyphs, or both the space and the glyphs themselves. Value type: spacing | spacingAndGlyphs; Default value: spacing; Animatable: yes",
 					"type": {
 						"enum": ["spacing", "spacingAndGlyphs"],
 						"disallowToSurroundBySpaces": false
@@ -63618,7 +63362,6 @@
 					"animatable": true
 				},
 				"method": {
-					"description": "Which method to render individual glyphs along the path. Value type: align | stretch; Default value: align; Animatable: yes",
 					"type": {
 						"enum": ["align", "stretch"],
 						"disallowToSurroundBySpaces": false
@@ -63627,14 +63370,10 @@
 					"animatable": true
 				},
 				"path": {
-					"description": "The path on which the text should be rendered. Value type: <path_data>; Default value: none; Animatable: yes",
-					"experimental": true,
 					"type": "<svg-path>",
 					"animatable": true
 				},
 				"side": {
-					"description": "Which side of the path the text should be rendered. Value type: left | right; Default value: left; Animatable: yes",
-					"experimental": true,
 					"type": {
 						"enum": ["left", "right"],
 						"disallowToSurroundBySpaces": false
@@ -63643,7 +63382,6 @@
 					"animatable": true
 				},
 				"spacing": {
-					"description": "How space between glyphs should be handled. Value type: auto | exact; Default value: exact; Animatable: yes",
 					"type": {
 						"enum": ["auto", "exact"],
 						"disallowToSurroundBySpaces": false
@@ -63652,12 +63390,10 @@
 					"animatable": true
 				},
 				"startOffset": {
-					"description": "How far the beginning of the text should be offset from the beginning of the path. Value type: <length> | <percentage> | <number>; Default value: 0; Animatable: yes",
 					"type": ["<svg-length>", "<percentage>"],
 					"animatable": true
 				},
 				"textLength": {
-					"description": "The width of the space into which the text will render. Value type: <length> | <percentage> | <number>; Default value: auto; Animatable: yes",
 					"type": ["<svg-length>", "<percentage>"],
 					"animatable": true
 				}
@@ -63797,17 +63533,14 @@
 			},
 			"attributes": {
 				"dx": {
-					"description": "Shifts the text position horizontally from a previous text element, or shifts the position of each individual glyph if a list of values is provided. Value type: List of (<length> | <percentage>); Default value: none; Animatable: yes",
 					"type": "<text-coordinate>",
 					"animatable": true
 				},
 				"dy": {
-					"description": "Shifts the text position vertically from a previous text element, or shifts the position of each individual glyph if a list of values is provided. Value type: List of (<length> | <percentage>); Default value: none; Animatable: yes",
 					"type": "<text-coordinate>",
 					"animatable": true
 				},
 				"lengthAdjust": {
-					"description": "How the text is stretched or compressed to fit the width defined by the textLength attribute. Value type: spacing | spacingAndGlyphs; Default value: spacing; Animatable: yes",
 					"type": {
 						"enum": ["spacing", "spacingAndGlyphs"],
 						"disallowToSurroundBySpaces": false
@@ -63816,22 +63549,18 @@
 					"animatable": true
 				},
 				"rotate": {
-					"description": "Rotates orientation of each individual glyph. Can rotate glyphs individually. Value type: <list-of-number>; Default value: none; Animatable: yes",
 					"type": "<list-of-numbers>",
 					"animatable": true
 				},
 				"textLength": {
-					"description": "A width that the text should be scaled to fit. Value type: <length> | <percentage>; Default value: none; Animatable: yes",
 					"type": ["<svg-length>", "<percentage>"],
 					"animatable": true
 				},
 				"x": {
-					"description": "The x coordinate of the starting point of the text baseline, or the x coordinate of each individual glyph if a list of values is provided. Value type: List of (<length> | <percentage>); Default value: 0; Animatable: yes",
 					"type": "<text-coordinate>",
 					"animatable": true
 				},
 				"y": {
-					"description": "The y coordinate of the starting point of the text baseline, or the y coordinate of each individual glyph if a list of values is provided. Value type: List of (<length> | <percentage>); Default value: 0; Animatable: yes",
 					"type": "<text-coordinate>",
 					"animatable": true
 				}
@@ -63948,25 +63677,8 @@
 				"#XLinkAttrs": ["xlink:href", "xlink:title"]
 			},
 			"attributes": {
-				"height": {
-					"description": "The height of the <use> element. Value type: <length>; Default value: 0; Animatable: yes"
-				},
 				"href": {
-					"description": "The URL to an element/fragment that needs to be duplicated. See Usage notes for details on common pitfalls. Value type: <URL>; Default value: none; Animatable: yes",
 					"type": "URL"
-				},
-				"width": {
-					"description": "The width of the <use> element. Value type: <length>; Default value: 0; Animatable: yes"
-				},
-				"x": {
-					"description": "The x coordinate of an additional final offset transformation applied to the <use> element. Value type: <coordinate>; Default value: 0; Animatable: yes"
-				},
-				"xlink:href": {
-					"description": "An <IRI> reference to an element/fragment that needs to be duplicated. If both href and xlink:href are present, the value given by href is used. Value type: <IRI>; Default value: none; Animatable: yes Warning: Since SVG 2, the xlink:href attribute is deprecated in favor of href. See xlink:href page for more information.",
-					"deprecated": true
-				},
-				"y": {
-					"description": "The y coordinate of an additional final offset transformation applied to the <use> element. Value type: <coordinate>; Default value: 0; Animatable: yes"
 				}
 			}
 		},
@@ -63996,11 +63708,9 @@
 			},
 			"attributes": {
 				"preserveAspectRatio": {
-					"description": "This attribute defines how the SVG fragment must be deformed if it is embedded in a container with a different aspect ratio. Value type: (none | xMinYMin | xMidYMin | xMaxYMin | xMinYMid | xMidYMid | xMaxYMid | xMinYMax | xMidYMax | xMaxYMax) (meet | slice)?; Default value: xMidYMid meet; Animatable: yes",
 					"type": "<preserve-aspect-ratio>"
 				},
 				"viewBox": {
-					"description": "This attribute defines the bound of the SVG viewport for the pattern fragment. Value type: <list-of-numbers>; Default value: none; Animatable: yes",
 					"type": "<view-box>"
 				},
 				"viewTarget": {
@@ -64008,12 +63718,11 @@
 					"deprecated": true
 				},
 				"zoomAndPan": {
-					"description": "This attribute specifies whether the SVG document can be magnified and panned. Value type: disable | magnify; Default value: magnify; Animatable: no",
-					"deprecated": true,
 					"type": {
 						"enum": ["disable", "magnify"]
 					},
-					"defaultValue": "magnify"
+					"defaultValue": "magnify",
+					"deprecated": true
 				}
 			}
 		}
